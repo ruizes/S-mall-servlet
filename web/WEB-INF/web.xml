@@ -67,6 +67,22 @@
         <servlet-name>FrontServlet</servlet-name>
         <url-pattern>/front.servlet</url-pattern>
     </servlet-mapping>
+    <servlet>
+        <servlet-name>OrderCheckoutServlet</servlet-name>
+        <servlet-class>servlet.OrderCheckoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>OrderCheckoutServlet</servlet-name>
+        <url-pattern>/orderCheckout.servlet</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>CouponReceiveServlet</servlet-name>
+        <servlet-class>servlet.CouponReceiveServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CouponReceiveServlet</servlet-name>
+        <url-pattern>/couponReceive.servlet</url-pattern>
+    </servlet-mapping>
     <error-page>
         <exception-type>java.lang.Exception</exception-type>
         <location>/jsp/500.jsp</location>

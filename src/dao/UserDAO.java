@@ -24,11 +24,14 @@ public class UserDAO {
         return total;
     }
     public void add(User bean){
-        String sql = "insert into user (`name`,`password`) values (?,?)";
+        String sql = "insert into user (`name`,`password`,`points`,`memberLevel`,`discountRate`) values (?,?,?,?,?)";
         try(Connection c = DBUtil.getConnection();
             PreparedStatement ps = c.prepareStatement(sql,Statement.RETURN_GENERATED_KEYS)){
             ps.setString(1,bean.getName());
             ps.setString(2, bean.getPassword());
+            ps.setInt(3, bean.getPoints() > 0 ? bean.getPoints() : 0);
+            ps.setString(4, bean.getMemberLevel() != null ? bean.getMemberLevel() : User.LEVEL_NORMAL);
+            ps.setBigDecimal(5, bean.getDiscountRate() != null ? bean.getDiscountRate() : new java.math.BigDecimal(1));
             ps.execute();
             ResultSet rs = ps.getGeneratedKeys();
             if(rs.next()){
@@ -40,12 +43,15 @@ public class UserDAO {
         }
     }
     public void update(User bean){
-        String sql = "update user set name = ? , password = ? where deleteAt is null and id = ?";
+        String sql = "update user set name = ? , password = ?, points=?, memberLevel=?, discountRate=? where deleteAt is null and id = ?";
         try(Connection c = DBUtil.getConnection();
             PreparedStatement ps = c.prepareStatement(sql)){
             ps.setString(1,bean.getName());
-            ps.setString(2,bean.getPassword());
-            ps.setInt(3,bean.getId());
+            ps.setString(2, bean.getPassword());
+            ps.setInt(3, bean.getPoints());
+            ps.setString(4, bean.getMemberLevel());
+            ps.setBigDecimal(5, bean.getDiscountRate());
+            ps.setInt(6,bean.getId());
             ps.execute();
         }catch (SQLException e){
             e.printStackTrace();
@@ -78,6 +84,9 @@ public class UserDAO {
                 bean.setName(rs.getString("name"));
                 bean.setGroup(rs.getString("group_"));
                 bean.setPassword(rs.getString("password"));
+                bean.setPoints(rs.getInt("points"));
+                bean.setMemberLevel(rs.getString("memberLevel"));
+                bean.setDiscountRate(rs.getBigDecimal("discountRate"));
                 beans.add(bean);
             }
         }catch (SQLException e){
@@ -100,6 +109,9 @@ public class UserDAO {
                 bean.setName(rs.getString("name"));
                 bean.setGroup(rs.getString("group_"));
                 bean.setPassword(rs.getString("password"));
+                bean.setPoints(rs.getInt("points"));
+                bean.setMemberLevel(rs.getString("memberLevel"));
+                bean.setDiscountRate(rs.getBigDecimal("discountRate"));
             }
         }catch (SQLException e){
             e.printStackTrace();

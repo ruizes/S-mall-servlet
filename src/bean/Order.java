@@ -16,6 +16,11 @@ public class Order {
     private Date createDate;
     private Date payDate;
     private BigDecimal sum;
+    private BigDecimal couponDiscount; // 优惠券抵扣金额
+    private BigDecimal pointsDiscount; // 积分抵扣金额
+    private int usedPoints; // 使用的积分数量
+    private int obtainedPoints; // 获得的积分
+    private List<Integer> usedCouponIds; // 使用的优惠券ID列表
 
     public BigDecimal getSum() {
         return sum;
@@ -23,6 +28,46 @@ public class Order {
 
     public void setSum(BigDecimal sum) {
         this.sum = sum;
+    }
+
+    public BigDecimal getCouponDiscount() {
+        return couponDiscount;
+    }
+
+    public void setCouponDiscount(BigDecimal couponDiscount) {
+        this.couponDiscount = couponDiscount;
+    }
+
+    public BigDecimal getPointsDiscount() {
+        return pointsDiscount;
+    }
+
+    public void setPointsDiscount(BigDecimal pointsDiscount) {
+        this.pointsDiscount = pointsDiscount;
+    }
+
+    public int getUsedPoints() {
+        return usedPoints;
+    }
+
+    public void setUsedPoints(int usedPoints) {
+        this.usedPoints = usedPoints;
+    }
+
+    public int getObtainedPoints() {
+        return obtainedPoints;
+    }
+
+    public void setObtainedPoints(int obtainedPoints) {
+        this.obtainedPoints = obtainedPoints;
+    }
+
+    public List<Integer> getUsedCouponIds() {
+        return usedCouponIds;
+    }
+
+    public void setUsedCouponIds(List<Integer> usedCouponIds) {
+        this.usedCouponIds = usedCouponIds;
     }
 
     public Date getPayDate() {

@@ -26,9 +26,7 @@ public class OrderDAO {
 
 
     public void add(Order bean) {
-        String sql = "INSERT INTO order_ (`uid`,`orderCode`,`address`,`post`,`receiver`," +
-                "`mobile`,`userMessage`,`createDate`,`payDate`,`deliverDate`,`confirmDate`,`status`,`sum`) " +
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        String sql = "INSERT INTO order_ (`uid`,`orderCode`,`address`,`post`,`receiver`,`mobile`,`userMessage`,`createDate`,`payDate`,`deliverDate`,`confirmDate`,`status`,`sum`,`couponDiscount`,`pointsDiscount`,`usedPoints`,`obtainedPoints`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         try (Connection c = DBUtil.getConnection();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, bean.getUser().getId());
@@ -44,6 +42,10 @@ public class OrderDAO {
             ps.setTimestamp(11, DateUtil.d2t(bean.getConfirmDate()));
             ps.setString(12, bean.getStatus());
             ps.setBigDecimal(13, bean.getSum());
+            ps.setBigDecimal(14, bean.getCouponDiscount() != null ? bean.getCouponDiscount() : new java.math.BigDecimal(0));
+            ps.setBigDecimal(15, bean.getPointsDiscount() != null ? bean.getPointsDiscount() : new java.math.BigDecimal(0));
+            ps.setInt(16, bean.getUsedPoints());
+            ps.setInt(17, bean.getObtainedPoints());
             ps.execute();
             ResultSet rs = ps.getGeneratedKeys();
             if (rs.next()) {
@@ -55,9 +57,7 @@ public class OrderDAO {
         }
     }
     public void update(Order bean){
-        String sql = "update order_ set uid=?,orderCode=?,address=?,post=?,receiver=?," +
-                "mobile=?,userMessage=?,createDate=?,payDate=?,deliverDate=?,confirmDate=?,status=?,sum=?" +
-                " where deleteAt is null and id = ?";
+        String sql = "update order_ set uid=?,orderCode=?,address=?,post=?,receiver=?,mobile=?,userMessage=?,createDate=?,payDate=?,deliverDate=?,confirmDate=?,status=?,sum=?,couponDiscount=?,pointsDiscount=?,usedPoints=?,obtainedPoints=? where deleteAt is null and id = ?";
         try(Connection c = DBUtil.getConnection();
             PreparedStatement ps = c.prepareStatement(sql)){
             ps.setInt(1, bean.getUser().getId());
@@ -73,7 +73,11 @@ public class OrderDAO {
             ps.setTimestamp(11, DateUtil.d2t(bean.getConfirmDate()));
             ps.setString(12, bean.getStatus());
             ps.setBigDecimal(13, bean.getSum());
-            ps.setInt(14, bean.getId());
+            ps.setBigDecimal(14, bean.getCouponDiscount() != null ? bean.getCouponDiscount() : new java.math.BigDecimal(0));
+            ps.setBigDecimal(15, bean.getPointsDiscount() != null ? bean.getPointsDiscount() : new java.math.BigDecimal(0));
+            ps.setInt(16, bean.getUsedPoints());
+            ps.setInt(17, bean.getObtainedPoints());
+            ps.setInt(18, bean.getId());
             ps.execute();
         }catch (SQLException e){
             e.printStackTrace();
@@ -114,6 +118,10 @@ public class OrderDAO {
                 bean.setDeliverDate(DateUtil.t2d(rs.getTimestamp("deliverDate")));
                 bean.setConfirmDate(DateUtil.t2d(rs.getTimestamp("confirmDate")));
                 bean.setStatus(rs.getString("status"));
+                bean.setCouponDiscount(rs.getBigDecimal("couponDiscount"));
+                bean.setPointsDiscount(rs.getBigDecimal("pointsDiscount"));
+                bean.setUsedPoints(rs.getInt("usedPoints"));
+                bean.setObtainedPoints(rs.getInt("obtainedPoints"));
             }
         }catch (SQLException e){
             e.printStackTrace();
@@ -146,6 +154,10 @@ public class OrderDAO {
                 bean.setDeliverDate(DateUtil.t2d(rs.getTimestamp("deliverDate")));
                 bean.setConfirmDate(DateUtil.t2d(rs.getTimestamp("confirmDate")));
                 bean.setStatus(rs.getString("status"));
+                bean.setCouponDiscount(rs.getBigDecimal("couponDiscount"));
+                bean.setPointsDiscount(rs.getBigDecimal("pointsDiscount"));
+                bean.setUsedPoints(rs.getInt("usedPoints"));
+                bean.setObtainedPoints(rs.getInt("obtainedPoints"));
                 beans.add(bean);
             }
         }catch (SQLException e){

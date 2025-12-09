@@ -40,12 +40,16 @@ public class UserDAO {
         }
     }
     public void update(User bean){
-        String sql = "update user set name = ? , password = ? where deleteAt is null and id = ?";
+        String sql = "update user set name = ? , password = ?, group_ = ?, points = ?, level = ?, totalConsume = ? where deleteAt is null and id = ?";
         try(Connection c = DBUtil.getConnection();
             PreparedStatement ps = c.prepareStatement(sql)){
             ps.setString(1,bean.getName());
-            ps.setString(2,bean.getPassword());
-            ps.setInt(3,bean.getId());
+            ps.setString(2, bean.getPassword());
+            ps.setString(3, bean.getGroup());
+            ps.setInt(4, bean.getPoints());
+            ps.setInt(5, bean.getLevel());
+            ps.setInt(6, bean.getTotalConsume());
+            ps.setInt(7,bean.getId());
             ps.execute();
         }catch (SQLException e){
             e.printStackTrace();
@@ -78,6 +82,10 @@ public class UserDAO {
                 bean.setName(rs.getString("name"));
                 bean.setGroup(rs.getString("group_"));
                 bean.setPassword(rs.getString("password"));
+                bean.setPoints(rs.getInt("points"));
+                bean.setLevel(rs.getInt("level"));
+                bean.setRegisterTime(rs.getTimestamp("registerTime"));
+                bean.setTotalConsume(rs.getInt("totalConsume"));
                 beans.add(bean);
             }
         }catch (SQLException e){
@@ -100,6 +108,10 @@ public class UserDAO {
                 bean.setName(rs.getString("name"));
                 bean.setGroup(rs.getString("group_"));
                 bean.setPassword(rs.getString("password"));
+                bean.setPoints(rs.getInt("points"));
+                bean.setLevel(rs.getInt("level"));
+                bean.setRegisterTime(rs.getTimestamp("registerTime"));
+                bean.setTotalConsume(rs.getInt("totalConsume"));
             }
         }catch (SQLException e){
             e.printStackTrace();
